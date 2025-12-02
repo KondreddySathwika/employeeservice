@@ -1,0 +1,59 @@
+SQL> connect sys/root123 as sysdba
+Connected.
+SQL> CREATE USER projectuser IDENTIFIED BY project123;
+
+User created.
+
+SQL> GRANT CONNECT, RESOURCE TO projectuser;
+
+Grant succeeded.
+
+SQL> ALTER USER projectuser QUOTA UNLIMITED ON USERS;
+
+User altered.
+
+SQL> CONNECT projectuser/project123
+Connected.
+SQL> CREATE TABLE employee (
+  2      emp_id NUMBER PRIMARY KEY,
+  3      emp_name VARCHAR2(100) NOT NULL,
+  4      department VARCHAR2(50) NOT NULL,
+  5      designation VARCHAR2(50) NOT NULL,
+  6      salary NUMBER,
+  7      email VARCHAR2(100) UNIQUE,
+  8      joining_date DATE DEFAULT SYSDATE,
+  9      contact_no VARCHAR2(15)
+ 10  );
+
+Table created.
+
+SQL> /
+CREATE TABLE employee (
+             *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object
+
+
+SQL> CREATE SEQUENCE emp_seq
+  2   START WITH 1
+  3   INCREMENT BY 1
+  4   NOCACHE;
+
+Sequence created.
+
+SQL> /
+CREATE SEQUENCE emp_seq
+                *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object
+
+
+SQL> CREATE OR REPLACE TRIGGER emp_id_trigger
+  2  BEFORE INSERT ON employee
+  3  FOR EACH ROW
+  4  BEGIN
+  5      SELECT emp_seq.NEXTVAL INTO :new.emp_id FROM dual;
+  6  END;
+  7  /
+
+Trigger created.
